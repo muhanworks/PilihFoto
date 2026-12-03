@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galeri Seleksi Foto Wisuda — by muhan.works</title>
+    <title>Pilih Foto Terbaikmu — By muhan.works</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Inter & JetBrains Mono -->
@@ -48,11 +48,10 @@
             <div class="text-center space-y-2">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-medium mb-1">
                     <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-                    <span>Client Photo Selection Portal</span>
                 </div>
                 <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Pilih Foto Wisuda Terbaikmu</h1>
                 <p class="text-xs sm:text-sm text-zinc-400 max-w-lg mx-auto leading-relaxed">
-                    Masukkan nama sesuai format file di Google Drive lalu tempel tautan foldernya, atau pilih langsung folder foto wisuda dari perangkatmu.
+                    Masukkan nama sesuai format file di Google Drive lalu tempel tautan foldernya, atau pilih langsung folder foto dari perangkatmu.
                 </p>
             </div>
 
@@ -119,7 +118,7 @@
                     </div>
                     <div>
                         <p class="text-xs sm:text-sm font-semibold text-white group-hover:text-amber-300 transition">Pilih Folder Foto</p>
-                        <p class="text-[11px] text-zinc-400 mt-0.5">Muat seluruh isi folder wisuda</p>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">Muat seluruh isi folder foto </p>
                     </div>
                     <input type="file" id="welcomeFolderInput" webkitdirectory directory multiple class="hidden">
                 </label>
@@ -139,9 +138,6 @@
             <!-- Tombol Demo & Watermark -->
             <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-zinc-800/80">
                 <button type="button" onclick="loadWisudaDemo()" class="text-xs text-zinc-400 hover:text-amber-400 transition flex items-center gap-1.5 cursor-pointer">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
-                    <span>Coba Simulasi Galeri Wisuda (Demo)</span>
-                </button>
                 <span class="text-xs font-mono text-zinc-500">by <strong class="text-zinc-300">muhan.works</strong></span>
             </div>
         </div>
@@ -311,8 +307,8 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <!-- Opsi Pemisah -->
                     <select id="separatorSelect" onchange="renderFinalCodes()" class="bg-studio-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-zinc-200 outline-none cursor-pointer">
-                        <option value="comma">Pisah Koma (Nama_1, Nama_2, Nama_5)</option>
-                        <option value="newline">Per Baris (Enter)</option>
+                        <option value="comma">Per Baris (Enter)</option>
+                        <option value="newline">Pisah Koma (Nama_1, Nama_2, Nama_5)</option>
                         <option value="space">Pisah Spasi (Nama_1 Nama_2 Nama_5)</option>
                     </select>
 
@@ -343,7 +339,7 @@
             <div class="px-4 sm:px-5 py-3.5 border-b border-zinc-800 flex items-center justify-between gap-3 bg-studio-900">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <span id="lightboxCounter" class="px-2.5 py-0.5 rounded-lg bg-zinc-800 text-zinc-300 font-mono text-xs shrink-0">1 / 10</span>
-                    <span id="lightboxCodeTitle" class="font-mono text-sm sm:text-base font-bold text-white truncate">WISUDA_001</span>
+                    <span id="lightboxCodeTitle" class="font-mono text-sm sm:text-base font-bold text-white truncate">Foto_1</span>
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
@@ -405,7 +401,7 @@
 
     <!-- Footer Utama dengan Credit by muhan.works -->
     <footer class="border-t border-zinc-900 py-5 px-4 text-center text-xs text-zinc-500 space-y-1">
-        <p class="font-medium text-zinc-400">Aplikasi Seleksi Foto Wisuda — <span class="text-amber-400 font-mono font-semibold">by muhan.works</span></p>
+        <p class="text-amber-400 font-mono font-semibold">by muhan.works</p>
         <p class="text-[11px] text-zinc-600">Semua foto diproses secara lokal di browser Anda untuk menjaga privasi dan kecepatan.</p>
     </footer>
 
