@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pilih Foto Terbaikmu — By muhan.works</title>
+    <title>Pilih Foto Terbaikmu — by muhan.works</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Inter & JetBrains Mono -->
@@ -41,11 +41,15 @@
     <!-- Toast Notification Container -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <!-- Layar Awal (Welcome / Input Link GDrive atau Foto Wisuda) -->
+    <!-- Layar Awal (Welcome / Input Link GDrive atau Foto) -->
     <div id="welcomeScreen" class="fixed inset-0 z-40 bg-studio-950/95 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
         <div class="max-w-2xl w-full bg-studio-900 border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 my-auto">
             <!-- Header Brand -->
             <div class="text-center space-y-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-medium mb-1">
+                    <i data-lucide="camera" class="w-4 h-4"></i>
+                    <span>Client Photo Selection Portal</span>
+                </div>
                 <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Pilih Foto Terbaikmu</h1>
                 <p class="text-xs sm:text-sm text-zinc-400 max-w-lg mx-auto leading-relaxed">
                     Masukkan nama sesuai format file di Google Drive lalu tempel tautan foldernya, atau pilih langsung folder foto dari perangkatmu.
@@ -115,7 +119,7 @@
                     </div>
                     <div>
                         <p class="text-xs sm:text-sm font-semibold text-white group-hover:text-amber-300 transition">Pilih Folder Foto</p>
-                        <p class="text-[11px] text-zinc-400 mt-0.5">Muat seluruh isi folder foto </p>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">Muat seluruh isi folder foto</p>
                     </div>
                     <input type="file" id="welcomeFolderInput" webkitdirectory directory multiple class="hidden">
                 </label>
@@ -132,10 +136,9 @@
                 </label>
             </div>
 
-            <!-- Tombol Demo & Watermark -->
-            <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-zinc-800/80">
-                <button type="button" class="text-align; center; text-zinc-400 hover:text-amber-400 transition flex items-center gap-1.5 cursor-pointer">
-                <span class="text-align: center; font-mono text-zinc-500">by muhan.works</span>
+            <!-- Watermark Tengah -->
+            <div class="pt-3 flex items-center justify-center border-t border-zinc-800/80">
+                <span class="text-xs font-mono text-zinc-500 text-center">by <strong class="text-zinc-300">muhan.works</strong></span>
             </div>
         </div>
     </div>
@@ -169,7 +172,7 @@
             <textarea 
                 id="gdrivePasteNamesInput" 
                 rows="3" 
-                placeholder="Tempel tautan file GDrive (https://drive.google.com/file/d/...) atau daftar nama file (WISUDA_001.JPG, WISUDA_002.JPG...)"
+                placeholder="Tempel tautan file GDrive (https://drive.google.com/file/d/...) atau daftar nama file (FOTO_001.JPG, FOTO_002.JPG...)"
                 class="w-full bg-studio-950 border border-zinc-800 focus:border-amber-500/60 rounded-xl p-3 text-xs font-mono text-zinc-100 placeholder-zinc-600 outline-none"
             ></textarea>
 
@@ -199,7 +202,7 @@
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">Pili Foto Terbaikmu</h1>
+                        <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">Pilih Foto Terbaikmu</h1>
                         <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-zinc-800 text-amber-400 border border-zinc-700">by muhan.works</span>
                     </div>
                     <p id="headerSourceInfo" class="text-[11px] text-zinc-400 hidden sm:block">Klik foto atau tekan Spasi saat pratinjau untuk memilih</p>
@@ -272,7 +275,7 @@
             <span class="text-[11px] font-mono text-amber-400 shrink-0">Urutan: Terkecil → Terbesar</span>
         </div>
 
-        <!-- Grid Galeri Foto Wisuda -->
+        <!-- Grid Galeri Foto -->
         <div id="photoGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4">
             <!-- Kartu foto dirender oleh JavaScript -->
         </div>
@@ -284,7 +287,7 @@
             </div>
             <p class="text-sm font-semibold text-zinc-200">Tidak ada foto pada tampilan ini</p>
             <p class="text-xs text-zinc-500 mt-1 max-w-md mx-auto">
-                Silakan muat folder foto wisuda atau ubah filter tab di bagian atas.
+                Silakan muat folder foto atau ubah filter tab di bagian atas.
             </p>
         </div>
 
@@ -304,8 +307,8 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <!-- Opsi Pemisah -->
                     <select id="separatorSelect" onchange="renderFinalCodes()" class="bg-studio-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-zinc-200 outline-none cursor-pointer">
-                        <option value="comma">Per Baris (Enter)</option>
-                        <option value="newline">Pisah Koma (Nama_1, Nama_2, Nama_5)</option>
+                        <option value="newline" selected>Per Baris (Enter)</option>
+                        <option value="comma">Pisah Koma (Nama_1, Nama_2, Nama_5)</option>
                         <option value="space">Pisah Spasi (Nama_1 Nama_2 Nama_5)</option>
                     </select>
 
@@ -322,7 +325,7 @@
                     id="finalCodesOutput" 
                     readonly 
                     rows="4" 
-                    placeholder="Belum ada foto yang dipilih. Klik foto di galeri atas untuk memilih foto wisuda yang ingin diedit..."
+                    placeholder="Belum ada foto yang dipilih. Klik foto di galeri atas untuk memilih foto yang ingin diedit..."
                     class="w-full bg-studio-950 border border-zinc-800 rounded-2xl p-4 font-mono text-sm sm:text-base text-emerald-300 placeholder-zinc-600 outline-none resize-y leading-relaxed"
                 ></textarea>
             </div>
@@ -336,7 +339,7 @@
             <div class="px-4 sm:px-5 py-3.5 border-b border-zinc-800 flex items-center justify-between gap-3 bg-studio-900">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <span id="lightboxCounter" class="px-2.5 py-0.5 rounded-lg bg-zinc-800 text-zinc-300 font-mono text-xs shrink-0">1 / 10</span>
-                    <span id="lightboxCodeTitle" class="font-mono text-sm sm:text-base font-bold text-white truncate">Foto_1</span>
+                    <span id="lightboxCodeTitle" class="font-mono text-sm sm:text-base font-bold text-white truncate">FOTO_1</span>
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
@@ -373,7 +376,7 @@
                     <span>Memuat pratinjau foto...</span>
                 </div>
 
-                <img id="lightboxImg" src="" alt="Pratinjau Foto Wisuda" class="max-h-[68vh] w-auto object-contain rounded-xl shadow-lg">
+                <img id="lightboxImg" src="" alt="Pratinjau Foto" class="max-h-[68vh] w-auto object-contain rounded-xl shadow-lg">
 
                 <div id="lightboxNoPreview" class="hidden text-center space-y-2 px-10 py-8">
                     <div class="w-14 h-14 rounded-2xl bg-zinc-800 border border-zinc-700 flex items-center justify-center mx-auto text-amber-400 font-mono font-bold text-lg" id="lightboxNoPreviewCode">
@@ -398,7 +401,7 @@
 
     <!-- Footer Utama dengan Credit by muhan.works -->
     <footer class="border-t border-zinc-900 py-5 px-4 text-center text-xs text-zinc-500 space-y-1">
-        <p class="text-amber-400 font-mono font-semibold">by muhan.works</p>
+        <p class="font-medium text-zinc-400">Pilih Foto Terbaikmu — <span class="text-amber-400 font-mono font-semibold">by muhan.works</span></p>
         <p class="text-[11px] text-zinc-600">Semua foto diproses secara lokal di browser Anda untuk menjaga privasi dan kecepatan.</p>
     </footer>
 
@@ -411,7 +414,7 @@
 
         // State Aplikasi
         let state = {
-            photos: [],              // { id, code, fullName, numericOrder, previewUrl, fileObj, canExtractRaw, isDemo, demoColor }
+            photos: [],              // { id, code, fullName, numericOrder, previewUrl, fileObj, canExtractRaw }
             selectedIds: new Set(),  // Kumpulan id foto yang dipilih
             activeFilter: 'all',     // 'all' | 'selected' | 'unselected'
             searchQuery: '',
@@ -443,6 +446,247 @@
             return `${prefix}_${sequenceNumber}`;
         }
 
+        function extractPhotoCode(fileName) {
+            if (!fileName) return '';
+            const lastDot = fileName.lastIndexOf('.');
+            return lastDot !== -1 ? fileName.slice(0, lastDot).trim() : fileName.trim();
+        }
+
+        function extractNumericOrder(code) {
+            if (!code) return Number.MAX_SAFE_INTEGER;
+            const matches = String(code).match(/\d+/g);
+            if (!matches || matches.length === 0) return Number.MAX_SAFE_INTEGER;
+            return parseInt(matches[matches.length - 1], 10);
+        }
+
+        function sortPhotosAscending(photoList) {
+            return [...photoList].sort((a, b) => {
+                if (a.numericOrder !== b.numericOrder) {
+                    return a.numericOrder - b.numericOrder;
+                }
+                return a.code.localeCompare(b.code, undefined, { numeric: true, sensitivity: 'base' });
+            });
+        }
+
+        // =========================================================================
+        // PEMROSESAN LINK GOOGLE DRIVE DENGAN PREFIX NAMA CLIENT
+        // =========================================================================
+
+        function parseGDriveId(url) {
+            if (!url) return null;
+            const folderMatch = url.match(/\/folders\/([a-zA-Z0-9_-]{10,})/);
+            if (folderMatch) return { type: 'folder', id: folderMatch[1] };
+
+            const fileMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]{10,})/);
+            if (fileMatch) return { type: 'file', id: fileMatch[1] };
+
+            const idParamMatch = url.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+            if (idParamMatch) return { type: 'unknown', id: idParamMatch[1] };
+
+            return null;
+        }
+
+        async function fetchTextWithTimeout(targetUrl, timeoutMs = 9000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            try {
+                const res = await fetch(targetUrl, { signal: controller.signal });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return await res.text();
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        async function handleGDriveLinkSubmit() {
+            const rawPrefix = document.getElementById('clientPrefixInput').value.trim();
+            const cleanPrefix = sanitizeClientPrefix(rawPrefix);
+            const urlInput = document.getElementById('gdriveLinkInput').value.trim();
+
+            if (!cleanPrefix) {
+                showToast('Harap isi Nama Anda sesuai format file di Google Drive terlebih dahulu!', 'warning');
+                document.getElementById('clientPrefixInput').focus();
+                return;
+            }
+
+            if (!urlInput) {
+                showToast('Tempelkan tautan folder atau file Google Drive terlebih dahulu.', 'warning');
+                document.getElementById('gdriveLinkInput').focus();
+                return;
+            }
+
+            const parsed = parseGDriveId(urlInput);
+            if (!parsed) {
+                showToast('Tautan Google Drive tidak valid. Pastikan link mengandung /folders/... atau /file/d/...', 'error');
+                return;
+            }
+
+            state.clientPrefix = cleanPrefix;
+            state.gdriveUrl = urlInput;
+
+            const btn = document.getElementById('btnLoadGdrive');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Memuat Foto...</span>`;
+            lucide.createIcons({ root: btn });
+
+            try {
+                if (parsed.type === 'file') {
+                    const code = formatSequentialClientCode(cleanPrefix, 1);
+                    state.photos = [{
+                        id: `gdrive_${parsed.id}`,
+                        code: code,
+                        fullName: `${code}.jpg`,
+                        numericOrder: 1,
+                        previewUrl: `https://drive.google.com/thumbnail?id=${parsed.id}&sz=w800`,
+                        fullPreviewUrl: `https://drive.google.com/thumbnail?id=${parsed.id}&sz=w1600`,
+                        fileObj: null,
+                        canExtractRaw: false,
+                        previewFailed: false
+                    }];
+                    state.selectedIds.clear();
+                    document.getElementById('welcomeScreen').classList.add('hidden');
+                    closeGdriveHelper();
+                    document.getElementById('headerSourceInfo').textContent = `1 foto dimuat untuk ${cleanPrefix}`;
+                    updateAllViews();
+                    showToast(`Foto berhasil dimuat sebagai ${code}!`, 'success');
+                    return;
+                }
+
+                // Ekstrak daftar ID file di dalam folder Google Drive publik
+                const folderId = parsed.id;
+                const candidateUrls = [
+                    `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://drive.google.com/embeddedfolderview?id=${folderId}#grid`)}`,
+                    `https://corsproxy.io/?${encodeURIComponent(`https://drive.google.com/embeddedfolderview?id=${folderId}#list`)}`,
+                    `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(`https://drive.google.com/drive/folders/${folderId}`)}`,
+                    `https://r.jina.ai/http://drive.google.com/embeddedfolderview?id=${folderId}`
+                ];
+
+                const fileIdSet = new Set();
+                for (const proxyUrl of candidateUrls) {
+                    try {
+                        const html = await fetchTextWithTimeout(proxyUrl, 8500);
+                        const idPatterns = [
+                            /id="entry-([a-zA-Z0-9_-]{20,})"/g,
+                            /\/file\/d\/([a-zA-Z0-9_-]{20,})/g,
+                            /data-id="([a-zA-Z0-9_-]{20,})"/g,
+                            /open\?id=([a-zA-Z0-9_-]{20,})/g
+                        ];
+                        for (const regex of idPatterns) {
+                            let match;
+                            while ((match = regex.exec(html)) !== null) {
+                                if (match[1] && match[1] !== folderId) {
+                                    fileIdSet.add(match[1]);
+                                }
+                            }
+                        }
+                        if (fileIdSet.size > 0) break;
+                    } catch (e) {
+                        // Lanjut ke proxy berikutnya
+                    }
+                }
+
+                if (fileIdSet.size === 0) {
+                    document.getElementById('detectedGdriveUrl').textContent = urlInput;
+                    document.getElementById('gdriveHelperModal').classList.remove('hidden');
+                    lucide.createIcons();
+                    showToast('Folder GDrive belum bisa diakses otomatis. Pastikan izin folder disetel ke Publik.', 'warning');
+                    return;
+                }
+
+                const idsArray = Array.from(fileIdSet);
+                state.photos = idsArray.map((fileId, idx) => {
+                    const seq = idx + 1;
+                    const code = formatSequentialClientCode(cleanPrefix, seq);
+                    return {
+                        id: `gdrive_${fileId}`,
+                        code: code,
+                        fullName: `${code}.jpg`,
+                        numericOrder: seq,
+                        previewUrl: `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`,
+                        fullPreviewUrl: `https://drive.google.com/thumbnail?id=${fileId}&sz=w1600`,
+                        fileObj: null,
+                        canExtractRaw: false,
+                        previewFailed: false
+                    };
+                });
+
+                state.selectedIds.clear();
+                document.getElementById('welcomeScreen').classList.add('hidden');
+                closeGdriveHelper();
+                document.getElementById('headerSourceInfo').textContent = `${state.photos.length} foto dimuat (${cleanPrefix}_1 s/d ${cleanPrefix}_${state.photos.length})`;
+                updateAllViews();
+                showToast(`Berhasil memuat ${state.photos.length} foto (${cleanPrefix}_1 - ${cleanPrefix}_${state.photos.length})!`, 'success');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                lucide.createIcons({ root: btn });
+            }
+        }
+
+        function closeGdriveHelper() {
+            document.getElementById('gdriveHelperModal').classList.add('hidden');
+        }
+
+        function importPastedGdriveNames() {
+            const rawText = document.getElementById('gdrivePasteNamesInput').value.trim();
+            if (!rawText) {
+                showToast('Tempelkan tautan file GDrive atau daftar kode foto terlebih dahulu.', 'warning');
+                return;
+            }
+
+            const rawPrefix = document.getElementById('clientPrefixInput').value.trim();
+            const cleanPrefix = sanitizeClientPrefix(rawPrefix) || 'Foto';
+            const lines = rawText.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+            const items = [];
+
+            lines.forEach((line, idx) => {
+                const parsed = parseGDriveId(line);
+                const seq = idx + 1;
+                if (parsed) {
+                    const code = formatSequentialClientCode(cleanPrefix, seq);
+                    items.push({
+                        id: `gdrive_${parsed.id}_${seq}`,
+                        code: code,
+                        fullName: `${code}.jpg`,
+                        numericOrder: seq,
+                        previewUrl: `https://drive.google.com/thumbnail?id=${parsed.id}&sz=w800`,
+                        fullPreviewUrl: `https://drive.google.com/thumbnail?id=${parsed.id}&sz=w1600`,
+                        fileObj: null,
+                        canExtractRaw: false,
+                        previewFailed: false
+                    });
+                } else {
+                    const cleanCode = extractPhotoCode(line);
+                    if (cleanCode) {
+                        items.push({
+                            id: `pasted_${Date.now()}_${seq}`,
+                            code: cleanCode,
+                            fullName: line,
+                            numericOrder: extractNumericOrder(cleanCode),
+                            previewUrl: null,
+                            fullPreviewUrl: null,
+                            fileObj: null,
+                            canExtractRaw: false,
+                            previewFailed: true
+                        });
+                    }
+                }
+            });
+
+            if (items.length === 0) {
+                showToast('Tidak ada item valid yang dapat dimuat.', 'warning');
+                return;
+            }
+
+            state.photos = sortPhotosAscending(items);
+            state.selectedIds.clear();
+            closeGdriveHelper();
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            updateAllViews();
+            showToast(`Berhasil memuat ${state.photos.length} item ke galeri!`, 'success');
+        }
+
         // Event Listeners Input File
         document.getElementById('welcomeFolderInput').addEventListener('change', (e) => handleFilesUpload(e.target.files));
         document.getElementById('welcomeFilesInput').addEventListener('change', (e) => handleFilesUpload(e.target.files));
@@ -458,491 +702,20 @@
         });
 
         // =========================================================================
-        // EKSTRAKSI KODE FOTO & PENGURUTAN TERKECIL -> TERBESAR
+        // PEMROSESAN UNGGAH FOLDER / FILE FOTO LOKAL & EKSTRAKSI PRATINJAU RAW
         // =========================================================================
 
-        function extractPhotoCode(rawName) {
-            if (!rawName) return '';
-            let clean = String(rawName).trim();
-            // Hapus path folder jika ada
-            if (clean.includes('/')) clean = clean.split('/').pop();
-            if (clean.includes('\\')) clean = clean.split('\\').pop();
-            // Hapus ekstensi file foto umum
-            clean = clean.replace(/\.(jpg|jpeg|png|webp|heic|cr2|cr3|crw|nef|nrw|arw|raf|dng|orf|rw2|raw|pef)$/i, '');
-            return clean.trim();
-        }
-
-        function extractNumericOrder(code) {
-            if (!code) return Number.MAX_SAFE_INTEGER;
-            const matches = String(code).match(/\d+/g);
-            if (!matches || matches.length === 0) return Number.MAX_SAFE_INTEGER;
-            // Ambil grup angka terakhir (misal IMG_0012 -> 12)
-            return parseInt(matches[matches.length - 1], 10);
-        }
-
-        function sortPhotosAscending(photoList) {
-            return photoList.sort((a, b) => {
-                const numA = a.numericOrder ?? extractNumericOrder(a.code);
-                const numB = b.numericOrder ?? extractNumericOrder(b.code);
-                if (numA !== numB) return numA - numB;
-                return String(a.code).localeCompare(String(b.code), undefined, { numeric: true, sensitivity: 'base' });
-            });
-        }
-
-        // =========================================================================
-        // PENANGANAN LINK GOOGLE DRIVE (PEMUATAN LANGSUNG KE GALERI APLIKASI)
-        // =========================================================================
-
-        function extractGDriveFolderId(url) {
-            const folderMatch = url.match(/\/folders\/([a-zA-Z0-9_-]+)/);
-            if (folderMatch) return folderMatch[1];
-            const idParamMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-            if (idParamMatch && url.includes('drive.google.com')) return idParamMatch[1];
-            return null;
-        }
-
-        function extractGDriveFileIds(text) {
-            const ids = [];
-            const seen = new Set();
-            const fileRegex = /\/file\/d\/([a-zA-Z0-9_-]+)/g;
-            let match;
-            while ((match = fileRegex.exec(text)) !== null) {
-                if (!seen.has(match[1])) {
-                    seen.add(match[1]);
-                    ids.push(match[1]);
-                }
-            }
-            return ids;
-        }
-
-        function buildGDriveThumbnailUrl(fileId, size = 800) {
-            return `https://drive.google.com/thumbnail?id=${fileId}&sz=w${size}`;
-        }
-
-        async function fetchWithTimeout(url, timeoutMs = 10000) {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-            try {
-                const res = await fetch(url, { signal: controller.signal });
-                clearTimeout(timeoutId);
-                if (res.ok) {
-                    const text = await res.text();
-                    if (text && text.length > 150) return text;
-                }
-            } catch (e) {
-                clearTimeout(timeoutId);
-            }
-            return null;
-        }
-
-        async function fetchGDriveFolderSources(folderId) {
-            const embeddedUrl = `https://drive.google.com/embeddedfolderview?id=${folderId}#grid`;
-            const listUrl = `https://drive.google.com/embeddedfolderview?id=${folderId}#list`;
-            const standardUrl = `https://drive.google.com/drive/folders/${folderId}?usp=sharing`;
-
-            // Jalankan beberapa jalur pengambilan secara paralel agar cepat dan tahan blokir CORS / rate-limit
-            const candidates = [
-                () => fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(listUrl)}`, 12000),
-                () => fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(embeddedUrl)}`, 12000),
-                () => fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(listUrl)}`, 12000),
-                () => fetchWithTimeout(`https://corsproxy.io/?${encodeURIComponent(embeddedUrl)}`, 12000),
-                () => fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(listUrl)}`, 12000),
-                () => fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(standardUrl)}`, 12000),
-                () => fetchWithTimeout(`https://r.jina.ai/https://drive.google.com/embeddedfolderview?id=${folderId}`, 12000),
-                () => fetchWithTimeout(`https://r.jina.ai/https://drive.google.com/drive/folders/${folderId}`, 12000)
-            ];
-
-            const results = await Promise.all(candidates.map(fn => fn()));
-            return results.filter(Boolean);
-        }
-
-        function parseGDriveAnyResponse(rawContent, folderId) {
-            const items = [];
-            const seenIds = new Set([folderId]);
-            const fileNameMap = new Map();
-
-            // 1. Kumpulkan pemetaan File ID -> Nama File Asli dari struktur JSON internal Google Drive
-            const jsonNameRegex = /\["([a-zA-Z0-9_-]{20,50})",\["[^"]*"\],"([^"]+)"/g;
-            let jMatch;
-            while ((jMatch = jsonNameRegex.exec(rawContent)) !== null) {
-                const fid = jMatch[1];
-                const rawName = jMatch[2]
-                    .replace(/\\u003d/g, '=')
-                    .replace(/\\u0026/g, '&')
-                    .replace(/\\"/g, '"')
-                    .trim();
-                if (rawName && !fileNameMap.has(fid)) {
-                    fileNameMap.set(fid, rawName);
-                }
-            }
-
-            // 1b. Pola JSON alternatif di halaman Google Drive modern (nama file diikuti mimeType image/...)
-            const jsonImageAltRegex = /\["([a-zA-Z0-9_-]{20,50})"[^\]]{0,120}"([^"\\]+\.(?:jpe?g|png|webp|heic|cr2|cr3|nef|arw|raf|dng|orf|rw2))"/gi;
-            let jAltMatch;
-            while ((jAltMatch = jsonImageAltRegex.exec(rawContent)) !== null) {
-                const fid = jAltMatch[1];
-                const rawName = jAltMatch[2].trim();
-                if (rawName && !fileNameMap.has(fid)) {
-                    fileNameMap.set(fid, rawName);
-                }
-            }
-
-            // 2. Kumpulkan pemetaan dari HTML embeddedfolderview (baik mode #list maupun #grid)
-            try {
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(rawContent, 'text/html');
-
-                doc.querySelectorAll('[id^="entry-"]').forEach(el => {
-                    const fileId = el.id.replace('entry-', '').trim();
-                    const titleEl = el.querySelector('.flip-entry-title');
-                    const rawTitle = titleEl ? titleEl.textContent.trim() : '';
-                    if (fileId && rawTitle && !fileNameMap.has(fileId)) {
-                        fileNameMap.set(fileId, rawTitle);
-                    }
-                });
-
-                doc.querySelectorAll('[data-id]').forEach(el => {
-                    const fileId = el.getAttribute('data-id');
-                    const label = el.getAttribute('aria-label') || el.getAttribute('data-tooltip') || '';
-                    const cleanLabel = label.replace(/^(Gambar|Image|Foto|File)\s*:?\s*/i, '').trim();
-                    if (fileId && cleanLabel && !fileNameMap.has(fileId)) {
-                        fileNameMap.set(fileId, cleanLabel);
-                    }
-                });
-
-                doc.querySelectorAll('a[href*="/file/d/"]').forEach(a => {
-                    const m = a.getAttribute('href').match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-                    if (m) {
-                        const anchorTitle = (a.getAttribute('aria-label') || a.getAttribute('title') || a.textContent || '').trim();
-                        if (anchorTitle && !fileNameMap.has(m[1])) {
-                            fileNameMap.set(m[1], anchorTitle);
-                        }
-                    }
-                });
-            } catch (e) {
-                // Lanjut ke ekstraksi berbasis pola teks/Markdown
-            }
-
-            // 3. Parse pola Markdown dari r.jina.ai: [Nama_File_Asli.jpg](https://drive.google.com/file/d/<ID>...)
-            const mdLinkRegex = /\[([^\]]+)\]\(https?:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/g;
-            let mdMatch;
-            while ((mdMatch = mdLinkRegex.exec(rawContent)) !== null) {
-                const label = mdMatch[1].replace(/^Image\s*\d*:?\s*/i, '').trim();
-                if (label && !fileNameMap.has(mdMatch[2])) {
-                    fileNameMap.set(mdMatch[2], label);
-                }
-            }
-
-            const addPhotoItem = (fileId, rawTitle) => {
-                if (!fileId || fileId.length < 20 || seenIds.has(fileId)) return;
-
-                const mappedName = fileNameMap.get(fileId) || '';
-                const candidateTitle = (rawTitle && rawTitle.trim()) ? rawTitle.trim() : mappedName;
-                if (!candidateTitle) return;
-
-                // Abaikan file non-foto (dokumen, video, arsip)
-                if (/\.(pdf|zip|rar|txt|doc|docx|xls|xlsx|mp4|mov|avi)$/i.test(candidateTitle)) return;
-
-                const code = extractPhotoCode(candidateTitle);
-                if (!code) return;
-
-                seenIds.add(fileId);
-                items.push({
-                    id: `gdrive_${fileId}`,
-                    gdriveFileId: fileId,
-                    code: code,
-                    fullName: candidateTitle,
-                    numericOrder: extractNumericOrder(code),
-                    previewUrl: buildGDriveThumbnailUrl(fileId, 800),
-                    fullPreviewUrl: buildGDriveThumbnailUrl(fileId, 1600),
-                    fileObj: null,
-                    canExtractRaw: false,
-                    isDemo: false
-                });
-            };
-
-            // Masukkan semua foto yang memiliki nama file asli
-            fileNameMap.forEach((fileName, fileId) => {
-                addPhotoItem(fileId, fileName);
-            });
-
-            // Masukkan juga seluruh ID file foto yang terdeteksi di folder GDrive
-            const fallbackIds = extractGDriveFileIds(rawContent);
-            fallbackIds.forEach((fid) => {
-                if (!seenIds.has(fid) && fid.length >= 25) {
-                    seenIds.add(fid);
-                    items.push({
-                        id: `gdrive_${fid}`,
-                        gdriveFileId: fid,
-                        code: fid,
-                        fullName: fid,
-                        numericOrder: Number.MAX_SAFE_INTEGER,
-                        previewUrl: buildGDriveThumbnailUrl(fid, 800),
-                        fullPreviewUrl: buildGDriveThumbnailUrl(fid, 1600),
-                        fileObj: null,
-                        canExtractRaw: false,
-                        isDemo: false
-                    });
-                }
-            });
-
-            return items;
-        }
-
-        function applyClientPrefixNaming(photoList, clientPrefix) {
-            // Urutkan dulu berdasarkan nomor asli jika ada agar urutan foto tetap akurat
-            const sorted = sortPhotosAscending([...photoList]);
-            return sorted.map((item, idx) => {
-                const seqNum = idx + 1;
-                const formattedCode = formatSequentialClientCode(clientPrefix, seqNum);
-                return {
-                    ...item,
-                    code: formattedCode,
-                    fullName: `${formattedCode}.JPG`,
-                    numericOrder: seqNum
-                };
-            });
-        }
-
-        async function handleGDriveLinkSubmit() {
-            const rawPrefix = document.getElementById('clientPrefixInput').value.trim();
-            const cleanPrefix = sanitizeClientPrefix(rawPrefix);
-            if (!cleanPrefix) {
-                showToast('Silakan isi nama Anda sesuai format di Google Drive terlebih dahulu.', 'warning');
-                document.getElementById('clientPrefixInput').focus();
-                return;
-            }
-
-            const urlInput = document.getElementById('gdriveLinkInput').value.trim();
-            if (!urlInput) {
-                showToast('Silakan tempel tautan Google Drive terlebih dahulu atau pilih foto dari perangkat.', 'warning');
-                return;
-            }
-
-            state.clientPrefix = cleanPrefix;
-            state.gdriveUrl = urlInput;
-            const btnLoad = document.getElementById('btnLoadGdrive');
-            const originalBtnHtml = btnLoad.innerHTML;
-            btnLoad.disabled = true;
-            btnLoad.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Memuat Foto...</span>`;
-            lucide.createIcons();
-
-            try {
-                // Cek apakah user menempelkan 1 atau beberapa link file GDrive langsung (/file/d/...)
-                const directFileIds = extractGDriveFileIds(urlInput);
-                if (directFileIds.length > 0 && !urlInput.includes('/folders/')) {
-                    const directPhotos = directFileIds.map((fileId, idx) => {
-                        const seqNum = idx + 1;
-                        const code = formatSequentialClientCode(cleanPrefix, seqNum);
-                        return {
-                            id: `gdrive_${fileId}`,
-                            gdriveFileId: fileId,
-                            code: code,
-                            fullName: `${code}.JPG`,
-                            numericOrder: seqNum,
-                            previewUrl: buildGDriveThumbnailUrl(fileId, 800),
-                            fullPreviewUrl: buildGDriveThumbnailUrl(fileId, 1600),
-                            fileObj: null,
-                            canExtractRaw: false,
-                            isDemo: false
-                        };
-                    });
-
-                    state.photos = directPhotos;
-                    state.selectedIds.clear();
-                    closeGdriveHelper();
-                    document.getElementById('welcomeScreen').classList.add('hidden');
-                    document.getElementById('headerSourceInfo').textContent = `Klien: ${cleanPrefix} • Google Drive (${state.photos.length} foto)`;
-                    updateAllViews();
-                    showToast(`Berhasil memuat ${state.photos.length} foto (${cleanPrefix}_1 - ${formatSequentialClientCode(cleanPrefix, state.photos.length)})!`, 'success');
-                    return;
-                }
-
-                // Ekstrak Folder ID dari tautan Google Drive
-                const folderId = extractGDriveFolderId(urlInput);
-                if (!folderId) {
-                    showToast('Format tautan Google Drive tidak dikenali. Pastikan tautan folder/file Google Drive valid.', 'warning');
-                    return;
-                }
-
-                showToast('Memindai folder Google Drive & menerapkan penamaan ' + cleanPrefix + '_1...', 'info');
-                const responses = await fetchGDriveFolderSources(folderId);
-
-                let bestPhotos = [];
-                for (const rawContent of responses) {
-                    const parsed = parseGDriveAnyResponse(rawContent, folderId);
-                    if (parsed.length > bestPhotos.length) {
-                        bestPhotos = parsed;
-                    }
-                }
-
-                if (bestPhotos.length > 0) {
-                    state.photos = applyClientPrefixNaming(bestPhotos, cleanPrefix);
-                    state.selectedIds.clear();
-                    closeGdriveHelper();
-                    document.getElementById('welcomeScreen').classList.add('hidden');
-                    document.getElementById('headerSourceInfo').textContent = `Klien: ${cleanPrefix} • Google Drive (${state.photos.length} foto)`;
-                    updateAllViews();
-                    showToast(`Berhasil memuat ${state.photos.length} foto (${cleanPrefix}_1 s/d ${formatSequentialClientCode(cleanPrefix, state.photos.length)})!`, 'success');
-                    return;
-                }
-
-                // Jika folder GDrive privat/tidak terbuka publik, tampilkan modal panduan cadangan
-                document.getElementById('detectedGdriveUrl').textContent = urlInput;
-                document.getElementById('gdriveHelperModal').classList.remove('hidden');
-                lucide.createIcons();
-                showToast('Folder GDrive belum terbuka untuk publik atau dibatasi jaringan.', 'warning');
-            } finally {
-                btnLoad.disabled = false;
-                btnLoad.innerHTML = originalBtnHtml;
-                lucide.createIcons();
-            }
-        }
-
-        function closeGdriveHelper() {
-            document.getElementById('gdriveHelperModal').classList.add('hidden');
-        }
-
-        async function importPastedGdriveNames() {
-            const rawText = document.getElementById('gdrivePasteNamesInput').value.trim();
-            if (!rawText) {
-                showToast('Tempel tautan file GDrive atau daftar nama file terlebih dahulu.', 'warning');
-                return;
-            }
-
-            const cleanPrefix = state.clientPrefix || sanitizeClientPrefix(document.getElementById('clientPrefixInput').value.trim()) || 'Foto';
-
-            // Cek jika user menempelkan banyak link file GDrive sekaligus dan terapkan format <NamaClient>_001
-            const pastedFileIds = extractGDriveFileIds(rawText);
-            if (pastedFileIds.length > 0) {
-                const photosFromLinks = pastedFileIds.map((fileId, idx) => {
-                    const seqNum = idx + 1;
-                    const code = formatSequentialClientCode(cleanPrefix, seqNum);
-                    return {
-                        id: `gdrive_${fileId}`,
-                        gdriveFileId: fileId,
-                        code: code,
-                        fullName: `${code}.JPG`,
-                        numericOrder: seqNum,
-                        previewUrl: buildGDriveThumbnailUrl(fileId, 800),
-                        fullPreviewUrl: buildGDriveThumbnailUrl(fileId, 1600),
-                        fileObj: null,
-                        canExtractRaw: false,
-                        isDemo: false
-                    };
-                });
-
-                state.photos = photosFromLinks;
-                state.selectedIds.clear();
-                closeGdriveHelper();
-                document.getElementById('welcomeScreen').classList.add('hidden');
-                document.getElementById('headerSourceInfo').textContent = `Klien: ${cleanPrefix} • Google Drive (${state.photos.length} foto)`;
-                updateAllViews();
-                showToast(`Berhasil memuat ${state.photos.length} foto (${cleanPrefix}_1 - ${formatSequentialClientCode(cleanPrefix, state.photos.length)})!`, 'success');
-                return;
-            }
-
-            const pieces = rawText.split(/[\n,;|\t]+/).map(s => s.trim()).filter(Boolean);
-            const newPhotos = [];
-            const seenCodes = new Set();
-
-            pieces.forEach((item, idx) => {
-                const code = extractPhotoCode(item);
-                if (!code || seenCodes.has(code.toLowerCase())) return;
-                seenCodes.add(code.toLowerCase());
-
-                newPhotos.push({
-                    id: `gdrive_${Date.now()}_${idx}`,
-                    code: code,
-                    fullName: item,
-                    numericOrder: extractNumericOrder(code),
-                    previewUrl: null,
-                    fileObj: null,
-                    canExtractRaw: false,
-                    isDemo: false
-                });
-            });
-
-            if (newPhotos.length === 0) {
-                showToast('Tidak ada kode foto yang valid terdeteksi.', 'error');
-                return;
-            }
-
-            state.photos = sortPhotosAscending(newPhotos);
-            state.selectedIds.clear();
-            closeGdriveHelper();
-            document.getElementById('welcomeScreen').classList.add('hidden');
-            document.getElementById('headerSourceInfo').textContent = `Sumber: Daftar Google Drive (${state.photos.length} foto)`;
-            updateAllViews();
-            showToast(`Berhasil memuat ${state.photos.length} kode foto dari daftar Google Drive!`, 'success');
-        }
-
-        // =========================================================================
-        // PEMROSESAN UNGGAH FOLDER / FILE FOTO WISUDA (JPG & RAW)
-        // =========================================================================
-
-        function handleFilesUpload(fileList) {
-            if (!fileList || fileList.length === 0) return;
-
-            const files = Array.from(fileList);
-            const loadedPhotos = [];
-
-            files.forEach((file, idx) => {
-                if (file.name.startsWith('.')) return;
-                const lastDot = file.name.lastIndexOf('.');
-                const ext = lastDot !== -1 ? file.name.slice(lastDot + 1).toLowerCase() : '';
-
-                const isImg = IMAGE_EXTENSIONS.has(ext);
-                const isRaw = RAW_EXTENSIONS.has(ext);
-                if (!isImg && !isRaw) return;
-
-                const code = extractPhotoCode(file.name);
-                loadedPhotos.push({
-                    id: `file_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
-                    code: code,
-                    fullName: file.name,
-                    numericOrder: extractNumericOrder(code),
-                    previewUrl: isImg ? URL.createObjectURL(file) : null,
-                    fileObj: file,
-                    canExtractRaw: isRaw,
-                    previewFailed: false,
-                    isDemo: false
-                });
-            });
-
-            if (loadedPhotos.length === 0) {
-                showToast('Tidak ditemukan file foto (JPG/PNG/RAW) di dalam pilihan tersebut.', 'warning');
-                return;
-            }
-
-            state.photos = sortPhotosAscending(loadedPhotos);
-            state.selectedIds.clear();
-            document.getElementById('welcomeScreen').classList.add('hidden');
-            document.getElementById('headerSourceInfo').textContent = `Total ${state.photos.length} foto dimuat (diurutkan terkecil → terbesar)`;
-
-            updateAllViews();
-            showToast(`Berhasil memuat ${state.photos.length} foto wisuda!`, 'success');
-        }
-
-        // Ekstraktor Pratinjau JPEG dari File RAW jika klien mengunggah folder RAW
-        const rawObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const imgEl = entry.target;
-                    const photoId = imgEl.dataset.photoid;
-                    rawObserver.unobserve(imgEl);
-                    loadRawPreview(photoId, imgEl);
-                }
-            });
-        }, { rootMargin: '250px' });
-
-        async function extractEmbeddedJpeg(fileObj) {
+        async function extractEmbeddedJpegUrl(fileObj) {
             if (!fileObj) return null;
             try {
-                const maxRead = Math.min(fileObj.size, 6 * 1024 * 1024);
-                const buffer = await fileObj.slice(0, maxRead).arrayBuffer();
+                const maxReadBytes = Math.min(fileObj.size, 6 * 1024 * 1024);
+                const slice = fileObj.slice(0, maxReadBytes);
+                const buffer = await slice.arrayBuffer();
                 const bytes = new Uint8Array(buffer);
-                let bestStart = -1, bestEnd = -1, maxLen = 0;
+
+                let bestStart = -1;
+                let bestEnd = -1;
+                let maxLen = 0;
 
                 for (let i = 0; i < bytes.length - 4; i++) {
                     if (bytes[i] === 0xFF && bytes[i + 1] === 0xD8 && bytes[i + 2] === 0xFF) {
@@ -957,7 +730,8 @@
                                         bestEnd = j + 2;
                                     }
                                     if (len > 150 * 1024) {
-                                        return URL.createObjectURL(new Blob([bytes.subarray(i, j + 2)], { type: 'image/jpeg' }));
+                                        const jpegBlob = new Blob([bytes.subarray(i, j + 2)], { type: 'image/jpeg' });
+                                        return URL.createObjectURL(jpegBlob);
                                     }
                                     break;
                                 }
@@ -965,36 +739,122 @@
                         }
                     }
                 }
+
                 if (bestStart !== -1 && bestEnd > bestStart) {
-                    return URL.createObjectURL(new Blob([bytes.subarray(bestStart, bestEnd)], { type: 'image/jpeg' }));
+                    const jpegBlob = new Blob([bytes.subarray(bestStart, bestEnd)], { type: 'image/jpeg' });
+                    return URL.createObjectURL(jpegBlob);
                 }
-            } catch (e) {
-                console.warn('Gagal ekstrak RAW preview:', e);
+            } catch (err) {
+                console.warn('Gagal mengekstrak pratinjau RAW:', err);
             }
             return null;
         }
 
-        async function loadRawPreview(photoId, imgEl) {
-            const photo = state.photos.find(p => p.id === photoId);
-            if (!photo || photo.previewFailed) return;
-            if (photo.previewUrl) {
-                imgEl.src = photo.previewUrl;
-                imgEl.classList.remove('opacity-0');
+        function handleFilesUpload(fileList) {
+            if (!fileList || fileList.length === 0) return;
+
+            const filesArray = Array.from(fileList);
+            const loadedPhotos = [];
+
+            filesArray.forEach((file, idx) => {
+                if (!file.name || file.name.startsWith('.')) return;
+                const lastDot = file.name.lastIndexOf('.');
+                const ext = lastDot !== -1 ? file.name.slice(lastDot + 1).toLowerCase() : '';
+
+                const isImage = IMAGE_EXTENSIONS.has(ext);
+                const isRaw = RAW_EXTENSIONS.has(ext);
+                if (!isImage && !isRaw) return;
+
+                const code = extractPhotoCode(file.name);
+                const previewUrl = isImage ? URL.createObjectURL(file) : null;
+
+                loadedPhotos.push({
+                    id: `local_${Date.now()}_${idx}`,
+                    code: code,
+                    fullName: file.name,
+                    numericOrder: extractNumericOrder(code),
+                    previewUrl: previewUrl,
+                    fullPreviewUrl: previewUrl,
+                    fileObj: file,
+                    canExtractRaw: isRaw,
+                    previewFailed: false
+                });
+            });
+
+            if (loadedPhotos.length === 0) {
+                showToast('Tidak ditemukan file foto (JPG/PNG/RAW) pada pilihan Anda.', 'warning');
                 return;
             }
-            const url = await extractEmbeddedJpeg(photo.fileObj);
-            if (url) {
-                photo.previewUrl = url;
-                imgEl.src = url;
-                imgEl.classList.remove('opacity-0');
-            } else {
-                photo.previewFailed = true;
-            }
+
+            state.photos = sortPhotosAscending(loadedPhotos);
+            state.selectedIds.clear();
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('headerSourceInfo').textContent = `${state.photos.length} foto dimuat dari perangkat`;
+            updateAllViews();
+            showToast(`Berhasil memuat ${state.photos.length} foto!`, 'success');
         }
 
         // =========================================================================
-        // SELEKSI FOTO & RENDER GALERI
+        // RENDER GALERI, FILTER & SELEKSI FOTO
         // =========================================================================
+
+        const rawLazyObserver = new IntersectionObserver((entries) => {
+            entries.forEach(async (entry) => {
+                if (!entry.isIntersecting) return;
+                const imgEl = entry.target;
+                const photoId = imgEl.dataset.photoid;
+                rawLazyObserver.unobserve(imgEl);
+
+                const photo = state.photos.find(p => p.id === photoId);
+                if (!photo || photo.previewFailed) return;
+
+                if (photo.previewUrl) {
+                    imgEl.src = photo.previewUrl;
+                    imgEl.classList.remove('opacity-0');
+                    return;
+                }
+
+                if (photo.canExtractRaw && photo.fileObj) {
+                    const url = await extractEmbeddedJpegUrl(photo.fileObj);
+                    if (url) {
+                        photo.previewUrl = url;
+                        photo.fullPreviewUrl = url;
+                        imgEl.src = url;
+                        imgEl.classList.remove('opacity-0');
+                    } else {
+                        photo.previewFailed = true;
+                    }
+                }
+            });
+        }, { rootMargin: '200px' });
+
+        function getFilteredPhotos() {
+            let list = state.photos;
+            if (state.activeFilter === 'selected') {
+                list = list.filter(p => state.selectedIds.has(p.id));
+            } else if (state.activeFilter === 'unselected') {
+                list = list.filter(p => !state.selectedIds.has(p.id));
+            }
+
+            if (state.searchQuery) {
+                list = list.filter(p => p.code.toLowerCase().includes(state.searchQuery));
+            }
+            return list;
+        }
+
+        function setFilterTab(tabName) {
+            state.activeFilter = tabName;
+            ['all', 'selected', 'unselected'].forEach(t => {
+                const btn = document.getElementById(`filter-${t}`);
+                if (!btn) return;
+                if (t === tabName) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer bg-amber-500/20 text-amber-300 border border-amber-500/30';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-zinc-400 hover:text-zinc-200';
+                }
+            });
+            renderGallery();
+        }
 
         function togglePhotoSelection(photoId, event) {
             if (event) event.stopPropagation();
@@ -1013,38 +873,10 @@
             showToast('Semua pilihan foto telah direset.', 'info');
         }
 
-        function setFilterTab(tab) {
-            state.activeFilter = tab;
-            const styles = {
-                all: 'bg-amber-500/20 text-amber-300 border border-amber-500/30',
-                selected: 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30',
-                unselected: 'bg-zinc-700/60 text-zinc-200 border border-zinc-600/60'
-            };
-
-            ['all', 'selected', 'unselected'].forEach(t => {
-                const btn = document.getElementById(`filter-${t}`);
-                btn.className = t === tab
-                    ? `px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${styles[t]}`
-                    : 'px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer text-zinc-400 hover:text-zinc-200';
-            });
-
-            renderGallery();
-        }
-
-        function getFilteredPhotos() {
-            return state.photos.filter(p => {
-                const isSelected = state.selectedIds.has(p.id);
-                if (state.activeFilter === 'selected' && !isSelected) return false;
-                if (state.activeFilter === 'unselected' && isSelected) return false;
-                if (state.searchQuery && !p.code.toLowerCase().includes(state.searchQuery)) return false;
-                return true;
-            });
-        }
-
         function updateAllViews() {
             const total = state.photos.length;
             const selectedCount = state.selectedIds.size;
-            const unselectedCount = total - selectedCount;
+            const unselectedCount = Math.max(0, total - selectedCount);
 
             document.getElementById('countAll').textContent = total;
             document.getElementById('countSelected').textContent = selectedCount;
@@ -1054,15 +886,17 @@
 
             renderGallery();
             renderFinalCodes();
+            if (state.lightboxPhotoId) {
+                updateLightboxSelectionState();
+            }
         }
 
         function renderGallery() {
             const grid = document.getElementById('photoGalleryGrid');
             const emptyState = document.getElementById('emptyGalleryState');
-            const filtered = getFilteredPhotos();
-
             grid.innerHTML = '';
 
+            const filtered = getFilteredPhotos();
             if (filtered.length === 0) {
                 emptyState.classList.remove('hidden');
                 return;
@@ -1070,167 +904,132 @@
             emptyState.classList.add('hidden');
 
             const fragment = document.createDocumentFragment();
-
             filtered.forEach(photo => {
                 const isSelected = state.selectedIds.has(photo.id);
                 const card = document.createElement('div');
-                card.className = `group relative rounded-2xl overflow-hidden border-2 transition-all cursor-pointer flex flex-col bg-studio-900 ${
-                    isSelected 
-                        ? 'border-emerald-500 shadow-lg shadow-emerald-500/15 ring-2 ring-emerald-500/20' 
-                        : 'border-zinc-800 hover:border-zinc-600'
+                card.className = `group relative rounded-2xl overflow-hidden border transition-all cursor-pointer flex flex-col bg-studio-900 ${
+                    isSelected
+                        ? 'border-emerald-500 ring-2 ring-emerald-500/30 shadow-lg shadow-emerald-950/30'
+                        : 'border-zinc-800 hover:border-amber-500/50'
                 }`;
-
-                // Klik pada gambar membuka pratinjau layar penuh
                 card.onclick = () => openLightbox(photo.id);
 
-                let mediaContent = '';
+                let imgMarkup = '';
                 if (photo.previewUrl) {
-                    mediaContent = `<img src="${photo.previewUrl}" alt="${escapeHtml(photo.code)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"><div class="hidden w-full h-full flex flex-col items-center justify-center p-3 bg-studio-950 text-zinc-500"><i data-lucide="file-image" class="w-7 h-7 mb-1 text-zinc-600"></i><span class="text-xs font-mono text-zinc-300 text-center break-all">${escapeHtml(photo.code)}</span></div>`;
+                    imgMarkup = `<img src="${photo.previewUrl}" alt="${escapeHtml(photo.code)}" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">`;
                 } else if (photo.canExtractRaw) {
-                    mediaContent = `
-                        <div class="w-full h-full flex flex-col items-center justify-center bg-zinc-950 text-zinc-600 relative">
-                            <i data-lucide="image" class="w-7 h-7 mb-1"></i>
-                            <span class="text-[10px] font-mono">RAW</span>
-                            <img data-photoid="${photo.id}" alt="${escapeHtml(photo.code)}" class="raw-lazy-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:scale-105">
-                        </div>
-                    `;
-                } else if (photo.isDemo) {
-                    mediaContent = `
-                        <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br ${photo.demoGradient} relative overflow-hidden">
-                            <i data-lucide="graduation-cap" class="w-9 h-9 text-white/80 mb-1.5 drop-shadow"></i>
-                            <span class="text-xs font-semibold text-white/95 drop-shadow">${escapeHtml(photo.demoLabel)}</span>
-                            <span class="text-[10px] font-mono text-white/70 mt-0.5">${escapeHtml(photo.code)}</span>
-                        </div>
-                    `;
-                } else {
-                    mediaContent = `
-                        <div class="w-full h-full flex flex-col items-center justify-center p-3 bg-studio-950 text-zinc-500">
-                            <i data-lucide="file-image" class="w-7 h-7 mb-1 text-zinc-600"></i>
-                            <span class="text-xs font-mono text-zinc-300 text-center break-all">${escapeHtml(photo.code)}</span>
-                        </div>
-                    `;
+                    imgMarkup = `<img data-photoid="${escapeHtml(photo.id)}" alt="${escapeHtml(photo.code)}" class="raw-lazy-img w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:scale-105">`;
                 }
 
                 card.innerHTML = `
-                    <!-- Rasio Foto 4:5 Portrait Wisuda -->
-                    <div class="relative aspect-[4/5] w-full bg-studio-950 overflow-hidden">
-                        ${mediaContent}
+                    <div class="relative aspect-[4/3] bg-studio-950 flex items-center justify-center overflow-hidden">
+                        <div class="flex flex-col items-center justify-center text-zinc-600 font-mono text-xs p-2 text-center">
+                            <i data-lucide="image" class="w-6 h-6 mb-1 opacity-50"></i>
+                            <span class="truncate max-w-[110px]">${escapeHtml(photo.code)}</span>
+                        </div>
+                        ${imgMarkup ? `<div class="absolute inset-0">${imgMarkup}</div>` : ''}
 
-                        <!-- Overlay Gradasi Bawah -->
-                        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none"></div>
-
-                        <!-- Tombol Checkbox Pilih Cepat (Pojok Kanan Atas) -->
-                        <button 
-                            type="button" 
-                            onclick="togglePhotoSelection('${photo.id}', event)" 
-                            class="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-xl flex items-center justify-center transition-all cursor-pointer shadow-lg ${
-                                isSelected 
-                                    ? 'bg-emerald-500 text-zinc-950 scale-105' 
-                                    : 'bg-zinc-950/75 hover:bg-zinc-900 text-zinc-300 border border-zinc-600/80 backdrop-blur-sm'
-                            }"
-                            title="${isSelected ? 'Batalkan pilihan' : 'Pilih foto ini'}"
-                        >
-                            ${isSelected ? '<i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>' : '<i data-lucide="plus" class="w-4 h-4"></i>'}
+                        <!-- Tombol Pilih Cepat di Pojok Kanan Atas -->
+                        <button type="button" onclick="togglePhotoSelection('${escapeHtml(photo.id)}', event)" class="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-xl flex items-center justify-center transition shadow-lg cursor-pointer ${
+                            isSelected
+                                ? 'bg-emerald-500 text-zinc-950 font-bold'
+                                : 'bg-black/60 hover:bg-amber-500 text-white hover:text-zinc-950 border border-white/20 backdrop-blur-sm'
+                        }" title="${isSelected ? 'Batalkan pilihan' : 'Pilih foto ini'}">
+                            <i data-lucide="check" class="w-4 h-4 stroke-[2.5]"></i>
                         </button>
 
-                        <!-- Badge Status Terpilih -->
-                        ${isSelected ? `
-                            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-emerald-500/95 text-zinc-950 font-bold text-[10px] tracking-wide shadow">
-                                DIPILIH
-                            </span>
-                        ` : ''}
-
-                        <!-- Kode Foto di Bagian Bawah Gambar -->
-                        <div class="absolute inset-x-0 bottom-0 px-3 py-2 flex items-center justify-between gap-1">
-                            <span class="font-mono text-xs font-semibold text-white truncate drop-shadow">${escapeHtml(photo.code)}</span>
-                            <span class="text-[10px] text-zinc-300 opacity-0 group-hover:opacity-100 transition flex items-center gap-0.5 shrink-0">
-                                <i data-lucide="maximize-2" class="w-3 h-3"></i>
-                            </span>
-                        </div>
+                        ${isSelected ? `<span class="absolute bottom-2 left-2 z-10 px-2 py-0.5 rounded-md bg-emerald-500 text-zinc-950 font-bold text-[10px] shadow">DIPILIH</span>` : ''}
+                    </div>
+                    <div class="px-3 py-2.5 flex items-center justify-between gap-2 bg-studio-900 border-t border-zinc-800/80">
+                        <span class="font-mono text-xs font-semibold truncate ${isSelected ? 'text-emerald-300' : 'text-zinc-200'}">${escapeHtml(photo.code)}</span>
+                        <span class="text-[10px] text-zinc-500 shrink-0">Klik zoom</span>
                     </div>
                 `;
-
                 fragment.appendChild(card);
             });
 
             grid.appendChild(fragment);
             lucide.createIcons({ root: grid });
 
-            grid.querySelectorAll('img.raw-lazy-img').forEach(img => rawObserver.observe(img));
+            grid.querySelectorAll('img.raw-lazy-img').forEach(img => rawLazyObserver.observe(img));
         }
 
         // =========================================================================
-        // MODAL PRATINJAU BESAR (SEBELUM / SESUDAH + SPASI UNTUK MEMILIH)
+        // LIGHTBOX PRATINJAU BESAR (NAVIGASI PANAH/GESER + SPASI UNTUK MEMILIH)
         // =========================================================================
 
         async function openLightbox(photoId) {
+            const list = getFilteredPhotos();
             const photo = state.photos.find(p => p.id === photoId);
             if (!photo) return;
 
             state.lightboxPhotoId = photoId;
-            const list = getFilteredPhotos();
-            const currentList = list.some(p => p.id === photoId) ? list : state.photos;
-            const idx = currentList.findIndex(p => p.id === photoId);
+            const idx = list.findIndex(p => p.id === photoId);
+            const displayIdx = idx !== -1 ? idx + 1 : 1;
+            const displayTotal = list.length || state.photos.length;
 
-            document.getElementById('lightboxCounter').textContent = `${idx + 1} / ${currentList.length}`;
+            document.getElementById('lightboxCounter').textContent = `${displayIdx} / ${displayTotal}`;
             document.getElementById('lightboxCodeTitle').textContent = photo.code;
-            updateLightboxSelectionUI();
+            updateLightboxSelectionState();
 
             const imgEl = document.getElementById('lightboxImg');
             const loaderEl = document.getElementById('lightboxLoader');
-            const noPreviewEl = document.getElementById('lightboxNoPreview');
+            const noPrevEl = document.getElementById('lightboxNoPreview');
+            document.getElementById('lightboxNoPreviewCode').textContent = photo.code;
 
             imgEl.classList.add('hidden');
-            noPreviewEl.classList.add('hidden');
+            noPrevEl.classList.add('hidden');
             loaderEl.classList.remove('hidden');
             document.getElementById('lightboxModal').classList.remove('hidden');
             lucide.createIcons();
 
-            let url = photo.fullPreviewUrl || photo.previewUrl;
-            if (!url && photo.canExtractRaw && photo.fileObj && !photo.previewFailed) {
-                url = await extractEmbeddedJpeg(photo.fileObj);
-                if (url) {
-                    photo.previewUrl = url;
+            let urlToShow = photo.fullPreviewUrl || photo.previewUrl;
+            if (!urlToShow && photo.canExtractRaw && photo.fileObj && !photo.previewFailed) {
+                urlToShow = await extractEmbeddedJpegUrl(photo.fileObj);
+                if (urlToShow) {
+                    photo.previewUrl = urlToShow;
+                    photo.fullPreviewUrl = urlToShow;
                 } else {
                     photo.previewFailed = true;
                 }
             }
 
             if (state.lightboxPhotoId !== photoId) return;
-            loaderEl.classList.add('hidden');
 
-            if (url) {
-                imgEl.referrerPolicy = 'no-referrer';
+            loaderEl.classList.add('hidden');
+            if (urlToShow && !photo.previewFailed) {
                 imgEl.onerror = () => {
-                    if (photo.previewUrl && imgEl.src !== photo.previewUrl) {
-                        imgEl.src = photo.previewUrl;
-                    } else {
-                        imgEl.classList.add('hidden');
-                        document.getElementById('lightboxNoPreviewCode').textContent = photo.code;
-                        noPreviewEl.classList.remove('hidden');
-                    }
+                    imgEl.classList.add('hidden');
+                    noPrevEl.classList.remove('hidden');
                 };
-                imgEl.src = url;
-                imgEl.classList.remove('hidden');
-            } else if (photo.isDemo) {
-                // Buat SVG preview beresolusi tinggi untuk mode demo
-                const demoSvg = generateDemoSvgDataUrl(photo);
-                imgEl.src = demoSvg;
+                imgEl.src = urlToShow;
                 imgEl.classList.remove('hidden');
             } else {
-                document.getElementById('lightboxNoPreviewCode').textContent = photo.code;
-                noPreviewEl.classList.remove('hidden');
+                noPrevEl.classList.remove('hidden');
             }
+        }
 
-            // Preload foto berikutnya agar navigasi cepat
-            if (currentList.length > 1) {
-                const nextPhoto = currentList[(idx + 1) % currentList.length];
-                if (nextPhoto && !nextPhoto.previewUrl && nextPhoto.canExtractRaw && nextPhoto.fileObj && !nextPhoto.previewFailed) {
-                    extractEmbeddedJpeg(nextPhoto.fileObj).then(u => {
-                        if (u) nextPhoto.previewUrl = u;
-                    });
-                }
+        function updateLightboxSelectionState() {
+            if (!state.lightboxPhotoId) return;
+            const isSelected = state.selectedIds.has(state.lightboxPhotoId);
+            const btn = document.getElementById('lightboxSelectBtn');
+            const badge = document.getElementById('lightboxSelectedBadge');
+
+            if (isSelected) {
+                btn.innerHTML = `<i data-lucide="x" class="w-4 h-4"></i><span>Batalkan Pilihan (Spasi)</span>`;
+                btn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 bg-rose-500/20 text-rose-300 border border-rose-500/40';
+                badge.classList.remove('hidden');
+            } else {
+                btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Pilih Foto Ini (Spasi)</span>`;
+                btn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-zinc-950';
+                badge.classList.add('hidden');
             }
+            lucide.createIcons({ root: btn });
+        }
+
+        function toggleLightboxSelection() {
+            if (!state.lightboxPhotoId) return;
+            togglePhotoSelection(state.lightboxPhotoId);
         }
 
         function navigateLightbox(step, event) {
@@ -1238,36 +1037,13 @@
             if (!state.lightboxPhotoId) return;
 
             const list = getFilteredPhotos();
-            const currentList = list.some(p => p.id === state.lightboxPhotoId) ? list : state.photos;
-            if (currentList.length <= 1) return;
+            const activeList = list.length > 0 ? list : state.photos;
+            if (activeList.length <= 1) return;
 
-            const idx = currentList.findIndex(p => p.id === state.lightboxPhotoId);
-            const nextIdx = (idx + step + currentList.length) % currentList.length;
-            openLightbox(currentList[nextIdx].id);
-        }
-
-        function updateLightboxSelectionUI() {
-            if (!state.lightboxPhotoId) return;
-            const isSelected = state.selectedIds.has(state.lightboxPhotoId);
-            const btn = document.getElementById('lightboxSelectBtn');
-            const badge = document.getElementById('lightboxSelectedBadge');
-
-            if (isSelected) {
-                btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Terpilih (Spasi untuk Batal)</span>`;
-                btn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 bg-rose-500/20 text-rose-300 border border-rose-500/40';
-                badge.classList.remove('hidden');
-            } else {
-                btn.innerHTML = `<i data-lucide="plus-circle" class="w-4 h-4"></i><span>Pilih Foto Ini (Spasi)</span>`;
-                btn.className = 'px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-zinc-950';
-                badge.classList.add('hidden');
-            }
-            lucide.createIcons();
-        }
-
-        function toggleLightboxSelection() {
-            if (!state.lightboxPhotoId) return;
-            togglePhotoSelection(state.lightboxPhotoId);
-            updateLightboxSelectionUI();
+            const currentIdx = activeList.findIndex(p => p.id === state.lightboxPhotoId);
+            const baseIdx = currentIdx === -1 ? 0 : currentIdx;
+            const nextIdx = (baseIdx + step + activeList.length) % activeList.length;
+            openLightbox(activeList[nextIdx].id);
         }
 
         function closeLightbox() {
@@ -1275,10 +1051,8 @@
             state.lightboxPhotoId = null;
         }
 
-        // Kontrol Keyboard di Modal Pratinjau (Panah Kiri/Kanan + Spasi untuk Memilih + Esc)
         document.addEventListener('keydown', (e) => {
             if (!state.lightboxPhotoId) return;
-
             if (e.key === 'ArrowRight') {
                 e.preventDefault();
                 navigateLightbox(1);
@@ -1294,49 +1068,70 @@
             }
         });
 
-        // Kontrol Geser (Touch Swipe) di Modal Pratinjau
-        let touchStartX = 0;
-        const lightboxStage = document.getElementById('lightboxStage');
-        lightboxStage.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].screenX;
+        let lightboxTouchStartX = 0;
+        const lightboxStageEl = document.getElementById('lightboxStage');
+        lightboxStageEl.addEventListener('touchstart', (e) => {
+            lightboxTouchStartX = e.changedTouches[0].screenX;
         }, { passive: true });
 
-        lightboxStage.addEventListener('touchend', (e) => {
+        lightboxStageEl.addEventListener('touchend', (e) => {
             if (!state.lightboxPhotoId) return;
-            const diffX = e.changedTouches[0].screenX - touchStartX;
-            if (Math.abs(diffX) > 45) {
-                navigateLightbox(diffX < 0 ? 1 : -1);
+            const deltaX = e.changedTouches[0].screenX - lightboxTouchStartX;
+            if (Math.abs(deltaX) > 45) {
+                navigateLightbox(deltaX < 0 ? 1 : -1);
             }
         }, { passive: true });
 
         // =========================================================================
-        // HASIL AKHIR: HANYA KODE FOTO SAJA (DIURUTKAN DARI TERKECIL KE TERBESAR)
+        // RENDER & SALIN HASIL AKHIR KODE FOTO TERURUT (TERKECIL → TERBESAR)
         // =========================================================================
 
-        function getSortedSelectedCodes() {
-            const selectedPhotos = state.photos.filter(p => state.selectedIds.has(p.id));
-            // Pastikan selalu terurut dari nomor kode terkecil hingga terbesar
-            sortPhotosAscending(selectedPhotos);
-            return selectedPhotos.map(p => p.code);
+        function getSortedSelectedPhotos() {
+            const selected = state.photos.filter(p => state.selectedIds.has(p.id));
+            return sortPhotosAscending(selected);
         }
 
         function renderFinalCodes() {
-            const codes = getSortedSelectedCodes();
-            const sepType = document.getElementById('separatorSelect').value;
-            const outputBox = document.getElementById('finalCodesOutput');
+            const outputEl = document.getElementById('finalCodesOutput');
+            const separator = document.getElementById('separatorSelect').value;
+            const sortedSelected = getSortedSelectedPhotos();
 
-            if (codes.length === 0) {
-                outputBox.value = '';
+            if (sortedSelected.length === 0) {
+                outputEl.value = '';
                 return;
             }
 
-            if (sepType === 'newline') {
-                outputBox.value = codes.join('\n');
-            } else if (sepType === 'space') {
-                outputBox.value = codes.join(' ');
+            const codes = sortedSelected.map(p => p.code);
+            if (separator === 'newline') {
+                outputEl.value = codes.join('\n');
+            } else if (separator === 'space') {
+                outputEl.value = codes.join(' ');
             } else {
-                outputBox.value = codes.join(', ');
+                outputEl.value = codes.join(', ');
             }
+        }
+
+        function copyFinalCodes() {
+            const outputEl = document.getElementById('finalCodesOutput');
+            const text = outputEl.value.trim();
+            if (!text) {
+                showToast('Belum ada foto yang dipilih untuk disalin.', 'warning');
+                return;
+            }
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = text;
+            tempArea.style.position = 'fixed';
+            tempArea.style.left = '-9999px';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Berhasil menyalin ${state.selectedIds.size} kode foto terpilih!`, 'success');
+            } catch (err) {
+                showToast('Gagal menyalin kode foto.', 'error');
+            }
+            document.body.removeChild(tempArea);
         }
 
         function openFinalCodeModal() {
@@ -1345,94 +1140,13 @@
             if (state.selectedIds.size > 0) {
                 copyFinalCodes();
             } else {
-                showToast('Pilih minimal 1 foto terlebih dahulu di galeri.', 'warning');
+                showToast('Silakan pilih minimal 1 foto terlebih dahulu.', 'info');
             }
-        }
-
-        function copyFinalCodes() {
-            const text = document.getElementById('finalCodesOutput').value.trim();
-            if (!text) {
-                showToast('Belum ada kode foto yang dipilih untuk disalin.', 'warning');
-                return;
-            }
-
-            const textArea = document.createElement('textarea');
-            textArea.value = text;
-            textArea.style.position = 'fixed';
-            textArea.style.left = '-999999px';
-            document.body.appendChild(textArea);
-            textArea.select();
-            try {
-                document.execCommand('copy');
-                showToast(`Berhasil menyalin ${state.selectedIds.size} kode foto terpilih!`, 'success');
-            } catch (err) {
-                showToast('Gagal menyalin kode foto.', 'error');
-            }
-            document.body.removeChild(textArea);
         }
 
         // =========================================================================
-        // SIMULASI DEMO GALERI WISUDA & RESET
+        // RESET GALERI
         // =========================================================================
-
-        function generateDemoSvgDataUrl(photo) {
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
-                <defs>
-                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#1e293b"/>
-                        <stop offset="100%" stop-color="#0f172a"/>
-                    </linearGradient>
-                </defs>
-                <rect width="800" height="1000" fill="url(#g)"/>
-                <circle cx="400" cy="420" r="130" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="3"/>
-                <text x="400" y="435" font-family="sans-serif" font-size="72" text-anchor="middle" fill="#fbbf24">🎓</text>
-                <text x="400" y="610" font-family="sans-serif" font-size="32" font-weight="bold" text-anchor="middle" fill="#f8fafc">${photo.demoLabel}</text>
-                <text x="400" y="665" font-family="monospace" font-size="38" font-weight="bold" text-anchor="middle" fill="#34d399">${photo.code}</text>
-                <text x="400" y="930" font-family="monospace" font-size="20" text-anchor="middle" fill="#64748b">by muhan.works</text>
-            </svg>`;
-            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-        }
-
-        function loadWisudaDemo() {
-            const poses = [
-                'Sesi Toga Formal', 'Lempar Topi Wisuda', 'Foto Bersama Orang Tua', 'Candid Senyum Kampus',
-                'Sesi Outdoor Rektorat', 'Foto Sahabat Wisuda', 'Close Up Selempang Cumlaude', 'Pose Bebas Studio',
-                'Foto Keluarga Besar', 'Momen Buket Bunga', 'Sesi Golden Hour', 'Potret Klasik Wisuda'
-            ];
-            const gradients = [
-                'from-amber-900/50 via-zinc-900 to-zinc-950',
-                'from-sky-900/50 via-zinc-900 to-zinc-950',
-                'from-emerald-900/50 via-zinc-900 to-zinc-950',
-                'from-indigo-900/50 via-zinc-900 to-zinc-950'
-            ];
-
-            // Sengaja dibuat acak urutannya lalu diurutkan oleh sistem dari terkecil ke terbesar
-            const rawPrefix = document.getElementById('clientPrefixInput').value.trim();
-            const demoPrefix = sanitizeClientPrefix(rawPrefix) || 'WISUDA';
-            const demoNumbers = [12, 3, 25, 1, 8, 19, 4, 15, 2, 30, 7, 11];
-            const demoItems = demoNumbers.map((num, idx) => {
-                const code = `${demoPrefix}_${num}`;
-                return {
-                    id: `demo_${num}`,
-                    code: code,
-                    fullName: `${code}.JPG`,
-                    numericOrder: num,
-                    previewUrl: null,
-                    fileObj: null,
-                    canExtractRaw: false,
-                    isDemo: true,
-                    demoLabel: poses[idx % poses.length],
-                    demoGradient: gradients[idx % gradients.length]
-                };
-            });
-
-            state.photos = sortPhotosAscending(demoItems);
-            state.selectedIds.clear();
-            document.getElementById('welcomeScreen').classList.add('hidden');
-            document.getElementById('headerSourceInfo').textContent = `Mode Simulasi Galeri Wisuda (${demoPrefix}_1 - ${demoPrefix}_30)`;
-            updateAllViews();
-            showToast('Galeri simulasi wisuda dimuat! Klik foto untuk pratinjau & tekan Spasi untuk memilih.', 'info');
-        }
 
         function resetGallery() {
             state.photos = [];
